@@ -1,0 +1,11 @@
+<button
+  [type]="type()"
+  [class]="cssClasses()"
+  [disabled]="disabled() || loading()"
+  (click)="onClick()"
+>
+  @if (loading()) {
+    <span class="btn__spinner" aria-hidden="true"></span>
+  }
+  {{ label() }}
+</button>

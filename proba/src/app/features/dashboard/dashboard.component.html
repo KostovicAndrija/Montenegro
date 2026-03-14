@@ -1,0 +1,15 @@
+<div class="dashboard">
+  <header class="dashboard__header">
+    <h1 class="dashboard__title">Dashboard</h1>
+    <app-button label="Log out" variant="secondary" (clicked)="logout()" />
+  </header>
+
+  <main class="dashboard__content">
+    @if (currentUser()) {
+      <p class="dashboard__welcome">
+        Welcome, <strong>{{ currentUser()!.name }}</strong>!
+      </p>
+    }
+    <p class="dashboard__info">You are successfully logged in.</p>
+  </main>
+</div>

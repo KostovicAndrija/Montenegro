@@ -1,0 +1,40 @@
+<div class="login-page">
+  <div class="login-card">
+    <h1 class="login-card__title">Sign in</h1>
+    <p class="login-card__subtitle">Welcome back! Please enter your credentials.</p>
+
+    @if (errorMessage()) {
+      <div class="login-card__error" role="alert">{{ errorMessage() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <app-input
+        label="Email"
+        type="email"
+        placeholder="you@example.com"
+        [errorMessage]="emailError"
+        formControlName="email"
+      />
+
+      <app-input
+        label="Password"
+        type="password"
+        placeholder="••••••••"
+        [errorMessage]="passwordError"
+        formControlName="password"
+      />
+
+      <label class="login-card__remember">
+        <input type="checkbox" formControlName="rememberMe" />
+        Remember me
+      </label>
+
+      <app-button
+        label="Sign in"
+        type="submit"
+        [loading]="loading()"
+        [disabled]="loading()"
+      />
+    </form>
+  </div>
+</div>
